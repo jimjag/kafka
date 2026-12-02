@@ -974,7 +974,7 @@ public class KafkaStreams implements AutoCloseable {
         final boolean hasGlobalTopology = topologyMetadata.hasGlobalTopology();
 
         try {
-            stateDirectory = new StateDirectory(applicationConfigs, time, topologyMetadata.hasPersistentStores(), topologyMetadata.hasNamedTopologies());
+            stateDirectory = new StateDirectory(applicationConfigs, time, topologyMetadata.hasPersistentStores());
             processId = stateDirectory.initializeProcessId();
         } catch (final ProcessorStateException fatal) {
             Utils.closeQuietly(stateDirectory, "streams state directory");
@@ -1636,8 +1636,6 @@ public class KafkaStreams implements AutoCloseable {
             );
 
             log.info("Shutting down {} stream threads", numStreamThreads);
-
-            topologyMetadata.wakeupThreads();
 
             numStreamThreads = processStreamThread(thread -> {
                 try {
